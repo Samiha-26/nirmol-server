@@ -14,6 +14,8 @@ import customerRequestsRouter from './routes/customerRequests.js';
 import adminRouter from './routes/admin.js';
 import operatorRouter from './routes/operator.js';
 import paymentsRouter from './routes/payments.js';
+import analyticsRouter from './routes/analytics.js';
+import aiRouter from './routes/ai.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -62,6 +64,8 @@ app.use(customerRequestsRouter);
 app.use(adminRouter);
 app.use(operatorRouter);
 app.use(paymentsRouter);
+app.use(analyticsRouter);
+app.use(aiRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
