@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import { connectDB } from './config/db.js';
+import { verifyToken } from './middlewares/auth.js';
 import { notFoundHandler, globalErrorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
@@ -30,6 +31,14 @@ app.use(async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+app.get('/api/auth/verify', verifyToken, (req, res) => {
+  res.json({
+    valid: true,
+    user: req.user,
+    message: 'Access token verified successfully',
+  });
 });
 
 app.use(notFoundHandler);
