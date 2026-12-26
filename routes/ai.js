@@ -60,8 +60,15 @@ router.post('/api/ai/chat', async (req, res, next) => {
 
     const systemInstruction = buildSystemInstruction(activeCategories);
 
+    // Gemini requires conversation contents to start with a user turn
+    const cleanHistory = [];
+    for (const msg of parsed.history) {
+      if (cleanHistory.length === 0 && msg.role !== 'user') continue;
+      cleanHistory.push(msg);
+    }
+
     const contents = [
-      ...parsed.history.map((msg) => ({
+      ...cleanHistory.map((msg) => ({
         role: msg.role,
         parts: [{ text: msg.text }],
       })),
@@ -72,7 +79,7 @@ router.post('/api/ai/chat', async (req, res, next) => {
     ];
 
     const response = await aiClient.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents,
       config: {
         systemInstruction,
