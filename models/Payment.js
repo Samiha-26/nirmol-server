@@ -6,7 +6,6 @@ const paymentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'CollectionRequest',
       required: true,
-      index: true,
     },
     requestNumber: {
       type: String,
