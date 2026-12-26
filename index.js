@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
+import { connectDB } from './config/db.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,6 +20,15 @@ app.get('/health', (req, res) => {
     uptime: `${Math.round(process.uptime())}s`,
     timestamp: new Date().toISOString(),
   });
+});
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 if (!process.env.VERCEL) {
