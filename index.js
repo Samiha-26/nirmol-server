@@ -11,6 +11,7 @@ import recyclingCentersRouter from './routes/recyclingCenters.js';
 import profileRouter from './routes/profile.js';
 import notificationsRouter from './routes/notifications.js';
 import customerRequestsRouter from './routes/customerRequests.js';
+import adminRouter from './routes/admin.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -55,6 +56,7 @@ app.use(recyclingCentersRouter);
 app.use(profileRouter);
 app.use(notificationsRouter);
 app.use(customerRequestsRouter);
+app.use(adminRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
