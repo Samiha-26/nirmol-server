@@ -8,6 +8,8 @@ import uploadRouter from './routes/upload.js';
 import categoriesRouter from './routes/categories.js';
 import areasRouter from './routes/areas.js';
 import recyclingCentersRouter from './routes/recyclingCenters.js';
+import profileRouter from './routes/profile.js';
+import notificationsRouter from './routes/notifications.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -49,6 +51,8 @@ app.use(uploadRouter);
 app.use(categoriesRouter);
 app.use(areasRouter);
 app.use(recyclingCentersRouter);
+app.use(profileRouter);
+app.use(notificationsRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
