@@ -6,9 +6,8 @@ import { aiChatSchema } from '../utils/validators.js';
 
 const router = express.Router();
 
-const aiClient = process.env.GEMINI_API_KEY
-  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
-  : null;
+const GEMINI_KEY = (process.env.GEMINI_API_KEY || '').trim();
+const aiClient = GEMINI_KEY ? new GoogleGenAI({ apiKey: GEMINI_KEY }) : null;
 
 function buildSystemInstruction(categories) {
   const categoryList = categories.length
@@ -98,6 +97,7 @@ router.post('/api/ai/chat', async (req, res, next) => {
     res.status(502).json({
       error: 'AI Error',
       message: 'Could not reach the AI assistant right now. Please try again in a moment.',
+      details: err.message,
     });
   }
 });
