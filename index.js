@@ -4,6 +4,7 @@ import 'dotenv/config';
 import { connectDB } from './config/db.js';
 import { verifyToken } from './middlewares/auth.js';
 import { notFoundHandler, globalErrorHandler } from './middlewares/errorHandler.js';
+import uploadRouter from './routes/upload.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -40,6 +41,8 @@ app.get('/api/auth/verify', verifyToken, (req, res) => {
     message: 'Access token verified successfully',
   });
 });
+
+app.use(uploadRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
