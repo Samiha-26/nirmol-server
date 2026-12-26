@@ -133,6 +133,42 @@ async function seed() {
       pricePerKg: 22,
       isActive: true,
     },
+    {
+      name: 'Organic & Kitchen Compost',
+      description: 'Segregated kitchen peels, vegetable scraps, tea leaves, and garden trimmings for urban composting.',
+      examples: ['Fruit & vegetable peels', 'Tea leaves & coffee grounds', 'Dry garden leaves', 'Eggshells'],
+      preparationRule: 'Drained of excess liquid in sealed bucket',
+      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+      pricePerKg: 10,
+      isActive: true,
+    },
+    {
+      name: 'Textiles & Garment Scraps',
+      description: 'Clean cotton offcuts, worn household clothes, bedsheets, and garment-factory fabric remnants.',
+      examples: ['Cotton garments', 'Denim scraps', 'Old curtains & linens', 'Tailoring offcuts'],
+      preparationRule: 'Clean, dry, and bundled in cloth or sack',
+      image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80',
+      pricePerKg: 16,
+      isActive: true,
+    },
+    {
+      name: 'Cardboard & Bulk Packaging',
+      description: 'Heavy-duty retail cartons, e-commerce delivery boxes, and commercial warehouse board.',
+      examples: ['Delivery cartons', 'Appliance boxes', 'Kraft paper rolls', 'Egg trays'],
+      preparationRule: 'Flattened, tape removed, stacked dry',
+      image: 'https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=800&q=80',
+      pricePerKg: 14,
+      isActive: true,
+    },
+    {
+      name: 'Batteries & Small Appliances',
+      description: 'Used AA/AAA cells, power banks, LED bulbs, irons, and small kitchen electronics for safe recovery.',
+      examples: ['Dry-cell batteries', 'Power banks', 'LED bulbs', 'Electric kettles & irons'],
+      preparationRule: 'Terminals taped, packed in dry pouch',
+      image: 'https://images.unsplash.com/photo-1619641805634-b867f535071c?auto=format&fit=crop&w=800&q=80',
+      pricePerKg: 65,
+      isActive: true,
+    },
   ];
 
   const categories = {};
