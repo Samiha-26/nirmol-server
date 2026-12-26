@@ -5,6 +5,7 @@ import { connectDB } from './config/db.js';
 import { verifyToken } from './middlewares/auth.js';
 import { notFoundHandler, globalErrorHandler } from './middlewares/errorHandler.js';
 import uploadRouter from './routes/upload.js';
+import categoriesRouter from './routes/categories.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -43,6 +44,7 @@ app.get('/api/auth/verify', verifyToken, (req, res) => {
 });
 
 app.use(uploadRouter);
+app.use(categoriesRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
