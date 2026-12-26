@@ -13,11 +13,13 @@ import notificationsRouter from './routes/notifications.js';
 import customerRequestsRouter from './routes/customerRequests.js';
 import adminRouter from './routes/admin.js';
 import operatorRouter from './routes/operator.js';
+import paymentsRouter from './routes/payments.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
+app.use('/api/stripe/webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -59,6 +61,7 @@ app.use(notificationsRouter);
 app.use(customerRequestsRouter);
 app.use(adminRouter);
 app.use(operatorRouter);
+app.use(paymentsRouter);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
