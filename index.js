@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import { connectDB } from './config/db.js';
+import { notFoundHandler, globalErrorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -30,6 +31,9 @@ app.use(async (req, res, next) => {
     next(err);
   }
 });
+
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
